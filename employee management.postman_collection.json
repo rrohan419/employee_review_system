@@ -1,0 +1,361 @@
+{
+	"info": {
+		"_postman_id": "6975398c-92c8-4d9f-ace6-f5102f8fbe11",
+		"name": "employee management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29526121"
+	},
+	"item": [
+		{
+			"name": "get employee detail",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": [
+				{
+					"name": "200 OK",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/api/employees/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"employees",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 18 Dec 2025 11:56:23 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"name\": \"Rohan\",\n    \"email\": \"rrohan419@gmail.com\",\n    \"dateOfJoining\": \"2019-12-02\",\n    \"salary\": 50000,\n    \"department\": {\n        \"id\": 1,\n        \"name\": \"engineering\",\n        \"budget\": 500000\n    },\n    \"manager\": {\n        \"id\": 4,\n        \"name\": \"Rohan 3\",\n        \"email\": \"rrohan419+3@gmail.com\"\n    },\n    \"projects\": [\n        {\n            \"id\": 1,\n            \"name\": \"project 1\",\n            \"startDate\": \"2025-12-02\",\n            \"endDate\": \"2026-12-02\",\n            \"assignedDate\": \"2025-12-02\",\n            \"role\": \"manager\"\n        }\n    ],\n    \"recentReviews\": []\n}"
+				},
+				{
+					"name": "404 Not found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/api/employees/19",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"employees",
+								"19"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 18 Dec 2025 11:56:41 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"timestamp\": \"2025-12-18T17:26:41.231485\",\n    \"status\": 404,\n    \"error\": \"Not Found\",\n    \"message\": \"Employee not found with id: 19\",\n    \"path\": \"/api/employees/19\",\n    \"validationErrors\": null\n}"
+				}
+			]
+		},
+		{
+			"name": "search employees",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    // \"minScore\" : 4,\n    // \"projectNames\": [\"project 1\"],\n    // \"departmentNames\" : [\"engineering\"],\n    \"reviewStartDate\" : \"2025-12-02\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/employees/search",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"employees",
+						"search"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "200 department name",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    // \"minScore\" : 4,\n    // \"projectNames\": [\"project 1\"],\n    \"departmentNames\" : [\"engineering\"]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/employees/search",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"employees",
+								"search"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 18 Dec 2025 12:00:35 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Rohan\",\n        \"email\": \"rrohan419@gmail.com\",\n        \"dateOfJoining\": \"2019-12-02\",\n        \"salary\": 50000,\n        \"departmentName\": \"engineering\"\n    },\n    {\n        \"id\": 2,\n        \"name\": \"Rohan 1\",\n        \"email\": \"rrohan419+1@gmail.com\",\n        \"dateOfJoining\": \"2019-12-02\",\n        \"salary\": 40000,\n        \"departmentName\": \"engineering\"\n    },\n    {\n        \"id\": 3,\n        \"name\": \"Rohan 2\",\n        \"email\": \"rrohan419+2@gmail.com\",\n        \"dateOfJoining\": \"2019-12-02\",\n        \"salary\": 40000,\n        \"departmentName\": \"engineering\"\n    },\n    {\n        \"id\": 4,\n        \"name\": \"Rohan 3\",\n        \"email\": \"rrohan419+3@gmail.com\",\n        \"dateOfJoining\": \"2019-12-02\",\n        \"salary\": 100000,\n        \"departmentName\": \"engineering\"\n    }\n]"
+				},
+				{
+					"name": "200 min score",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"minScore\" : 4\n    // \"projectNames\": [\"project 1\"],\n    // \"departmentNames\" : [\"engineering\"]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/employees/search",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"employees",
+								"search"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 18 Dec 2025 12:01:26 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": 2,\n        \"name\": \"Rohan 1\",\n        \"email\": \"rrohan419+1@gmail.com\",\n        \"dateOfJoining\": \"2019-12-02\",\n        \"salary\": 40000,\n        \"departmentName\": \"engineering\"\n    }\n]"
+				},
+				{
+					"name": "200 project",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    // \"minScore\" : 4,\n    \"projectNames\": [\"project 1\"]\n    // \"departmentNames\" : [\"engineering\"]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/employees/search",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"employees",
+								"search"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 18 Dec 2025 12:01:45 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Rohan\",\n        \"email\": \"rrohan419@gmail.com\",\n        \"dateOfJoining\": \"2019-12-02\",\n        \"salary\": 50000,\n        \"departmentName\": \"engineering\"\n    },\n    {\n        \"id\": 2,\n        \"name\": \"Rohan 1\",\n        \"email\": \"rrohan419+1@gmail.com\",\n        \"dateOfJoining\": \"2019-12-02\",\n        \"salary\": 40000,\n        \"departmentName\": \"engineering\"\n    },\n    {\n        \"id\": 3,\n        \"name\": \"Rohan 2\",\n        \"email\": \"rrohan419+2@gmail.com\",\n        \"dateOfJoining\": \"2019-12-02\",\n        \"salary\": 40000,\n        \"departmentName\": \"engineering\"\n    }\n]"
+				},
+				{
+					"name": "200 review enddate",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    // \"minScore\" : 4,\n    // \"projectNames\": [\"project 1\"],\n    // \"departmentNames\" : [\"engineering\"],\n    \"reviewEndDate\" : \"2025-12-02\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/employees/search",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"employees",
+								"search"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 18 Dec 2025 12:02:54 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": 3,\n        \"name\": \"Rohan 2\",\n        \"email\": \"rrohan419+2@gmail.com\",\n        \"dateOfJoining\": \"2019-12-02\",\n        \"salary\": 40000,\n        \"departmentName\": \"engineering\"\n    },\n    {\n        \"id\": 2,\n        \"name\": \"Rohan 1\",\n        \"email\": \"rrohan419+1@gmail.com\",\n        \"dateOfJoining\": \"2019-12-02\",\n        \"salary\": 40000,\n        \"departmentName\": \"engineering\"\n    }\n]"
+				}
+			]
+		}
+	]
+}
